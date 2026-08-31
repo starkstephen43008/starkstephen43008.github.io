@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ====== SEO Meta ====== -->
+    <title>于嘉雯_高清流畅|热门影视</title>
+    <meta name="description" content="于嘉雯平台为您提供海量日本MV影视资源在线播放服务。高清画质、极速加载、每日更新，让您畅享日本音乐影视盛宴。无论是经典老歌还是最新流行，一网打尽。即刻访问大地影院，开启精彩观影之旅，畅享视听盛宴！">
+    <meta name="keywords" content="于嘉雯,日本MV在线观看,高清MV影视,在线观影平台,日本音乐视频,影视资源播放,高清流畅播放">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <!-- Font Awesome 6.5 字体图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ====== 全局CSS变量 ====== */
+        :root {
+            --primary: #7C5CFC;
+            --primary-light: #9B85FF;
+            --secondary: #FF6B9D;
+            --accent: #FFD700;
+            --dark-bg: #120A1F;
+            --card-bg: rgba(255, 255, 255, 0.07);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #E8E8F0;
+            --text-muted: #A2A2B5;
+            --text-light: #C8C8DD;
+            --radius-lg: 24px;
+            --radius-pill: 70px;
+            --shadow-hover: 0 12px 40px rgba(124, 92, 252, 0.25);
+            --transition: all 0.4s ease;
+            --font-size: 17px;
+            --line-height: 1.9;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: #0d0716;
+            color: var(--text-main);
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* 全局粒子背景层 */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* ====== 阅读进度条 ====== */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 9999;
+            transition: width 0.2s ease;
+        }
+        /* ====== 全局容器 ====== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* ====== 导航栏 ====== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(13, 7, 22, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            height: 72px;
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 20px rgba(124, 92, 252, 0.4);
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-menu li a {
+            font-size: 15px;
+            color: var(--text-light);
+            transition: var(--transition);
+            padding: 6px 4px;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-menu li a:hover {
+            color: var(--primary-light);
+            border-bottom-color: var(--primary);
+        }
+        .nav-menu li a.active {
+            color: var(--primary-light);
+            border-bottom-color: var(--primary);
+        }
+        /* 移动端汉堡菜单 */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        /* ====== 首屏Banner ====== */
+        .banner {
+            min-height: 600px;
+            height: 65vh;
+            background: radial-gradient(ellipse at 20% 80%, rgba(124, 92, 252, 0.25), transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(255, 107, 157, 0.2), transparent 50%),
+                        linear-gradient(135deg, #0d0716 0%, #1a0f2e 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 72px;
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124, 92, 252, 0.2), transparent 60%);
+            top: -100px;
+            right: -100px;
+            animation: float-blob 8s ease-in-out infinite;
+        }
+        .banner::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.15), transparent 60%);
+            bottom: -50px;
+            left: 10%;
+            animation: float-blob 10s ease-in-out infinite reverse;
+        }
+        @keyframes float-blob {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+        .banner .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-left {
+            flex: 1;
+            max-width: 560px;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: 13px;
+            color: #fff;
+            backdrop-filter: blur(10px);
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .banner-tag i {
+            font-size: 12px;
+            color: var(--accent);
+        }
+        .banner h1 {
+            font-size: clamp(30px, 4vw, 48px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.3;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        .banner h1 span {
+            color: var(--primary-light);
+        }
+        .banner-intro {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            max-width: 480px;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: 13px;
+            color: var(--text-light);
+            backdrop-filter: blur(6px);
+        }
+        .banner-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 25px rgba(124, 92, 252, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(124, 92, 252, 0.45);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(6px);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        /* 右栏显示器 */
+        .banner-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            max-width: 520px;
+        }
+        .monitor {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 20px;
+            background: #1a1122;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(124, 92, 252, 0.08);
+            overflow: hidden;
+        }
+        .monitor-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .monitor-status span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .monitor-status span:nth-child(1) { background: #ff5f57; }
+        .monitor-status span:nth-child(2) { background: #febc2e; }
+        .monitor-status span:nth-child(3) { background: #28c840; }
+        .monitor-status em {
+            margin-left: auto;
+            font-style: normal;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .monitor-body {
+            display: flex;
+            padding: 20px;
+            gap: 16px;
+            min-height: 200px;
+        }
+        .monitor-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            width: 90px;
+            flex-shrink: 0;
+        }
+        .monitor-side .m-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .monitor-side .m-icon i {
+            font-size: 18px;
+            color: #fff;
+        }
+        .monitor-side .m-name {
+            font-size: 12px;
+            color: var(--text-light);
+            text-align: center;
+            line-height: 1.3;
+        }
+        .monitor-side .m-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        .monitor-gauge {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+        }
+        .monitor-gauge svg {
+            width: 90px;
+            height: 90px;
+            animation: gauge-spin 4s ease-in-out infinite;
+        }
+        @keyframes gauge-spin {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .monitor-gauge .gauge-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+        .monitor-gauge .gauge-label {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+        .monitor-data {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            min-width: 100px;
+        }
+        .monitor-data .d-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+        }
+        .monitor-data .d-item .d-label {
+            color: var(--text-muted);
+        }
+        .monitor-data .d-item .d-val {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        /* ====== 通用模块标题 ====== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-header h2 {
+            font-size: clamp(28px, 3vw, 36px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .section-header h2 span {
+            color: var(--primary-light);
+        }
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* ====== 核心优势 ====== */
+        .advantage-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #0d0716 0%, #120a1f 100%);
+            position: relative;
+        }
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .adv-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-pill);
+            padding: 36px 28px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .adv-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(124, 92, 252, 0.4);
+            box-shadow: var(--shadow-hover);
+        }
+        .adv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .adv-card:hover::before {
+            opacity: 1;
+        }
+        .adv-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(124, 92, 252, 0.3);
+        }
+        .adv-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .adv-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+        /* ====== 精选视频 ====== */
+        .video-section {
+            padding: 80px 0;
+            background: #0b0612;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(124, 92, 252, 0.35);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-thumbnail {
+            height: 180px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .category-pill {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #fff;
+            backdrop-filter: blur(4px);
+        }
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .play-btn i {
+            font-size: 18px;
+            color: #fff;
+            margin-left: 3px;
+        }
+        .video-card:hover .play-btn {
+            transform: scale(1.1);
+            background: rgba(124, 92, 252, 0.6);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 6px;
+            padding: 2px 10px;
+            font-size: 12px;
+            color: #fff;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        .video-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .video-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+        /* ====== 相关资讯 ====== */
+        .news-section {
+            padding: 80px 0;
+            background: #0b0612;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 280px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(124, 92, 252, 0.3);
+            box-shadow: var(--shadow-hover);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+            min-height: 48px;
+        }
+        .news-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--text-light);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .news-link:hover {
+            color: var(--primary-light);
+        }
+        /* ====== FAQ ====== */
+        .faq-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #0b0612, #0d0716);
+        }
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item:hover {
+            border-color: rgba(124, 92, 252, 0.3);
+            box-shadow: var(--shadow-hover);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-light);
+            user-select: none;
+            transition: background 0.3s;
+        }
+        .faq-question:hover {
+            background: rgba(124, 92, 252, 0.05);
+        }
+        .faq-question i {
+            width: 20px;
+            text-align: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .faq-question .fa-chevron-down {
+            margin-left: auto;
+            transition: transform 0.3s;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .faq-item.active .faq-question .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            padding: 0 24px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+            padding: 0 24px 20px;
+        }
+        .faq-answer ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+        .faq-answer ul li {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.9;
+            padding: 4px 0;
+            position: relative;
+        }
+        /* ====== 评论区 ====== */
+        .comment-section {
+            padding: 80px 0;
+            background: #0b0612;
+        }
+        .comment-container {
+            display: flex;
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .comment-form-wrapper {
+            width: 360px;
+            flex-shrink: 0;
+        }
+        .comment-form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            backdrop-filter: blur(10px);
+        }
+        .comment-form-card input,
+        .comment-form-card textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: var(--text-main);
+            padding: 14px 16px;
+            font-size: 14px;
+            transition: var(--transition);
+            margin-bottom: 16px;
+            outline: none;
+            font-family: inherit;
+        }
+        .comment-form-card input:focus,
+        .comment-form-card textarea:focus {
+            border-color: var(--primary);
+            background: rgba(124, 92, 252, 0.05);
+        }
+        .comment-form-card textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        .comment-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 92, 252, 0.3);
+        }
+        .comment-list-wrapper {
+            flex: 1;
+            min-width: 0;
+        }
+        .comment-list {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            height: 560px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+        .comment-item {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .comment-nick {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .comment-tag-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50px;
+            padding: 2px 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .comment-body {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+        .comment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .comment-reply {
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-reply:hover {
+            color: var(--primary-light);
+        }
+        .comment-likes {
+            display: flex;
+            gap: 16px;
+            color: var(--text-muted);
+        }
+        .comment-likes span {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .comment-list-footer {
+            text-align: center;
+            padding: 16px 0 4px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .comment-list-footer i {
+            display: block;
+            margin-top: 4px;
+            color: var(--primary-light);
+            animation: bounce-down 2s infinite;
+        }
+        @keyframes bounce-down {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+        /* ====== 分割线 ====== */
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            margin: 16px auto 0;
+        }
+        /* ====== 页脚 ====== */
+        .footer {
+            padding: 40px 0 20px;
+            background: #08040e;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            text-align: center;
+        }
+        .footer .copyright {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .footer .disclaimer {
+            font-size: 12px;
+            color: rgba(162, 162, 181, 0.5);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        /* ====== 响应式 ====== */
+        @media (max-width: 1024px) {
+            .adv-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .banner .container {
+                flex-direction: column;
+                gap: 32px;
+            }
+            .banner {
+                height: auto;
+                padding-top: 120px;
+                padding-bottom: 60px;
+            }
+            .banner-left,
+            .banner-right {
+                max-width: 100%;
+            }
+            .comment-container {
+                flex-direction: column;
+            }
+            .comment-form-wrapper {
+                width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: #120a1f;
+                padding: 20px;
+                gap: 16px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            }
+            .nav-menu.open {
+                display: flex;
+            }
+            .nav-toggle {
+                display: block;
+            }
+            .adv-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .banner {
+                height: auto;
+                padding-top: 100px;
+                min-height: 0;
+            }
+            .monitor-body {
+                flex-direction: column;
+            }
+            .monitor-side {
+                width: 100%;
+                flex-direction: row;
+                justify-content: center;
+            }
+            .comment-list {
+                height: 480px;
+            }
+        }
+        @media (max-width: 480px) {
+            .banner-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn-primary,
+            .btn-secondary {
+                justify-content: center;
+            }
+        }
+        /* 滚动淡入动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 阅读进度条 -->
+    <div id="scroll-progress"></div>
+    <!-- 粒子背景画布 -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="page-wrapper">
+        <!-- ====== 固定导航栏 ====== -->
+        <nav class="navbar" id="navbar">
+            <div class="container">
+                <!-- 左侧Logo -->
+                <a href="#" class="logo" aria-label="大地影院首页">
+                    <span class="logo-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 4h16v16H4z"/>
+                            <path d="M8 8h8v8H8z"/>
+                            <path d="M8 12V8h4"/>
+                        </svg>
+                    </span>
+                    <span class="logo-text">大地影院</span>
+                </a>
+                <!-- 右侧菜单 -->
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#section-banner" class="active">首页</a></li>
+                    <li><a href="#section-advantage">核心优势</a></li>
+                    <li><a href="#section-video">精选视频</a></li>
+                    <li><a href="#section-news">相关资讯</a></li>
+                    <li><a href="#section-faq">常见问题</a></li>
+                    <li><a href="#section-comment">留言评论</a></li>
+                </ul>
+                <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- ====== 首屏Banner ====== -->
+        <header class="banner" id="section-banner">
+            <div class="container">
+                <div class="banner-left">
+                    <div class="banner-tag">
+                        <i class="fas fa-arrow-circle-right"></i>
+                        大地影院 · 高清视界
+                    </div>
+                    <h1>大地影院mv<span>日本在线观看</span></h1>
+                    <p class="banner-intro">
+                        精选日本MV影视资源，高清画质流畅播放。<br>
+                        每日更新热门内容，经典与最新音乐影像一网打尽。
+                    </p>
+                    <div class="banner-tags">
+                        <span>日系音乐</span>
+                        <span>高清MV</span>
+                        <span>影视解说</span>
+                        <span>无损音质</span>
+                        <span>每日上新</span>
+                    </div>
+                    <div class="banner-buttons">
+                        <button class="btn-primary" onclick="scrollToSection('section-video')">
+                            <i class="fas fa-play"></i> 立即观看
+                        </button>
+                        <button class="btn-secondary" onclick="scrollToSection('section-advantage')">
+                            <i class="fas fa-info-circle"></i> 了解更多
+                        </button>
+                    </div>
+                </div>
+                <div class="banner-right">
+                    <!-- 电脑显示器窗口 -->
+                    <div class="monitor">
+                        <div class="monitor-status">
+                            <span></span><span></span><span></span>
+                            <em>大地影院 · 播放器</em>
+                        </div>
+                        <div class="monitor-body">
+                            <div class="monitor-side">
+                                <span class="m-icon"><i class="fas fa-film"></i></span>
+                                <div class="m-name">大地影院</div>
+                                <div class="m-sub">v6.8.0</div>
+                            </div>
+                            <div class="monitor-gauge">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="none"/>
+                                    <circle cx="50" cy="50" r="42" stroke="url(#gaugeGradient)" stroke-width="8" fill="none"
+                                            stroke-dasharray="264" stroke-dashoffset="66" stroke-linecap="round"/>
+                                    <defs>
+                                        <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#7C5CFC"/>
+                                            <stop offset="100%" style="stop-color:#FF6B9D"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="gauge-value">75%</div>
+                                <div class="gauge-label">清晰度</div>
+                            </div>
+                            <div class="monitor-data">
+                                <div class="d-item"><span class="d-label">画质</span><span class="d-val">4K</span></div>
+                                <div class="d-item"><span class="d-label">帧率</span><span class="d-val">120fps</span></div>
+                                <div class="d-item"><span class="d-label">音效</span><span class="d-val">5.1</span></div>
+                                <div class="d-item"><span class="d-label">更新</span><span class="d-val">今日</span></div>
+                                <div class="d-item"><span class="d-label">片库</span><span class="d-val">9.8w+</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- ====== 核心优势模块 ====== -->
+        <section class="advantage-section" id="section-advantage">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>选择大地影院 <span>六大核心优势</span></h2>
+                    <p>为影迷打造极致的日本MV在线观影体验</p>
+                </div>
+                <div class="adv-grid">
+                    <article class="adv-card fade-in">
+                        <div class="adv-icon"><i class="fas fa-hd"></i></div>
+                        <h3>高清画质</h3>
+                        <p>支持4K/1080p超清解码，每一帧画面都清晰锐利，还原真实色彩，带来影院级视觉享受。</p>
+                    </article>
+                    <article class="adv-card fade-in">
+                        <div class="adv-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>极速加载</h3>
+                        <p>全球CDN节点加速，智能选路技术，缓冲时间降低80%，即点即播毫无等待。</p>
+                    </article>
+                    <article class="adv-card fade-in">
+                        <div class="adv-icon"><i class="fas fa-database"></i></div>
+                        <h3>丰富片库</h3>
+                        <p>收录超过9万部日本MV影视作品，涵盖各个年代、多种流派，满足不同爱好需求。</p>
+                    </article>
+                    <article class="adv-card fade-in">
+                        <div class="adv-icon"><i class="fas fa-calendar-check"></i></div>
+                        <h3>每日更新</h3>
+                        <p>专业编辑团队24小时追踪最新日本MV动态，首发资源第一时间同步上线。</p>
+                    </article>
+                    <article class="adv-card fade-in">
+                        <div class="adv-icon"><i class="fas fa-brain"></i></div>
+                        <h3>智能推荐</h3>
+                        <p>基于深度学习的推荐引擎，精准分析用户喜好，为每位用户个性化定制片单。</p>
+                    </article>
+                    <article class="adv-card fade-in">
+                        <div class="adv-icon"><i class="fas fa-sync"></i></div>
+                        <h3>多端同步</h3>
+                        <p>手机、平板、电视、电脑全覆盖，跨设备无缝续播，观影记录实时同步。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ====== 精选视频模块 ====== -->
+        <section class="video-section" id="section-video">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>精选<span>日本MV</span>热门视频</h2>
+                    <p>为你甄选近期最受好评的音乐影像作品</p>
+                </div>
+                <div class="video-grid">
+                    <article class="video-card fade-in">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #0f2027, #2c5364);">
+                            <span class="category-pill"><i class="fas fa-music"></i> 流行</span>
+                            <span class="play-btn"><i class="fas fa-play"></i></span>
+                            <span class="video-duration">03:45</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">Lemon - 米津玄师</h3>
+                            <p class="video-desc">经典日剧主题曲MV，画面每一帧都是壁纸级构图，情感张力十足。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-eye"></i> 2.3w</span>
+                                <span><i class="fas fa-thumbs-up"></i> 892</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">热播</span>
+                                <span class="tag">#日音</span>
+                                <span class="tag">#治愈</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="video-card fade-in">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #41295a, #2F0743);">
+                            <span class="category-pill"><i class="fas fa-music"></i> 摇滚</span>
+                            <span class="play-btn"><i class="fas fa-play"></i></span>
+                            <span class="video-duration">04:12</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">First Love - 宇多田光</h3>
+                            <p class="video-desc">平成歌姬的经典之作，跨越二十载依然直击人心。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-eye"></i> 5.1w</span>
+                                <span><i class="fas fa-thumbs-up"></i> 1.2k</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">经典</span>
+                                <span class="tag">#R&B</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="video-card fade-in">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #134E5E, #71B280);">
+                            <span class="category-pill"><i class="fas fa-music"></i> CityPop</span>
+                            <span class="play-btn"><i class="fas fa-play"></i></span>
+                            <span class="video-duration">05:30</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">真夜中ドアー - 松原美纪</h3>
+                            <p class="video-desc">80年代CityPop复古浪潮，霓虹色调令人沉醉。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-eye"></i> 1.8w</span>
+                                <span><i class="fas fa-thumbs-up"></i> 654</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">复古</span>
+                                <span class="tag">#CityPop</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="video-card fade-in">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #485563, #29323c);">
+                            <span class="category-pill"><i class="fas fa-music"></i> Acoustic</span>
+                            <span class="play-btn"><i class="fas fa-play"></i></span>
+                            <span class="video-duration">04:55</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">馬と鹿 - 米津玄师</h3>
+                            <p class="video-desc">日剧《比赛完毕》主题曲，充满力量感的抒情杰作。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-eye"></i> 3.6w</span>
+                                <span><i class="fas fa-thumbs-up"></i> 1.5k</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">暖心</span>
+                                <span class="tag">#抒情</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="video-card fade-in">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <span class="category-pill"><i class="fas fa-music"></i> J-Rock</span>
+                            <span class="play-btn"><i class="fas fa-play"></i></span>
+                            <span class="video-duration">03:58</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">Pretender - Official髭男dism</h3>
+                            <p class="video-desc">现代J-Rock的巅峰之作，旋律与情感完美融合。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-eye"></i> 7.2w</span>
+                                <span><i class="fas fa-thumbs-up"></i> 2.3k</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">爆款</span>
+                                <span class="tag">#J-Rock</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="video-card fade-in">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #f857a6, #ff5858);">
+                            <span class="category-pill"><i class="fas fa-music"></i> Pop</span>
+                            <span class="play-btn"><i class="fas fa-play"></i></span>
+                            <span class="video-duration">03:36</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">ツキミソウ - 绚香</h3>
+                            <p class="video-desc">月光下的温柔吟唱，充满希望与力量的励志之声。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-eye"></i> 1.2w</span>
+                                <span><i class="fas fa-thumbs-up"></i> 438</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">温暖</span>
+                                <span class="tag">#治愈系</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ====== 相关资讯模块 ====== -->
+        <section class="news-section" id="section-news">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>相关资讯</h2>
+                    <p>聚焦日本MV行业最新动态与深度洞察</p>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="news-grid">
+                    <article class="news-card fade-in">
+                        <span class="news-date" id="news-date-1"></span>
+                        <h3 class="news-title">2026年日本MV视觉趋势深度报告</h3>
+                        <p class="news-desc">从胶片质感到AI生成影像，日本MV的美学迭代正在加速。近年的作品呈现出独特的混合媒介趋势。</p>
+                        <a href="#section-news" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card fade-in">
+                        <span class="news-date" id="news-date-2"></span>
+                        <h3 class="news-title">专访新锐导演：用一镜到底拍出四季流转</h3>
+                        <p class="news-desc">年轻的日本MV导演青山凛分享了他的创作理念，如何在五分钟内讲述一个完整的生命故事。</p>
+                        <a href="#section-news" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card fade-in">
+                        <span class="news-date" id="news-date-3"></span>
+                        <h3 class="news-title">经典重映：平成时代十大MV名场面</h3>
+                        <p class="news-desc">从《First Love》到《千本樱》，平成年代的MV留下了无数珍贵的视觉记忆，一起回顾这些名场面。</p>
+                        <a href="#section-news" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card fade-in">
+                        <span class="news-date" id="news-date-4"></span>
+                        <h3 class="news-title">日本独立音乐人如何用低预算拍出高级感</h3>
+                        <p class="news-desc">没有大预算也能拍出优质MV？几位独立音乐人分享了他们的实用技巧和创意捷径。</p>
+                        <a href="#section-news" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card fade-in">
+                        <span class="news-date" id="news-date-5"></span>
+                        <h3 class="news-title">从MV到微电影：日本音乐影像的艺术边界</h3>
+                        <p class="news-desc">当五分半的MV拥有完整剧情，甚至比短片更精彩，日本音乐影像正在打破传统分类的框架。</p>
+                        <a href="#section-news" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card fade-in">
+                        <span class="news-date" id="news-date-6"></span>
+                        <h3 class="news-title">樱花季特辑：那些开满樱花的日本MV</h3>
+                        <p class="news-desc">樱花是日本美学的重要符号。精选九部以樱花为主题的音乐录影带，感受粉色春日浪漫。</p>
+                        <a href="#section-news" class="news-link">查看详情 →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ====== 常见问题FAQ模块 ====== -->
+        <section class="faq-section" id="section-faq">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>常见问题</h2>
+                    <p>你想了解的日本MV冷知识与幕后故事都在这里</p>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item active fade-in">
+                        <div class="faq-question">
+                            <i class="fas fa-video"></i> 米津玄师《Lemon》MV的拍摄幕后有哪些故事？
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>《Lemon》MV拍摄于2018年，取景地主要在东京都内多处场景，包括夜间街道和高楼天台。</li>
+                                <li>全片以蓝灰色调为主，营造出克制而深沉的悲伤氛围，呼应歌曲关于失去与思念的主题。</li>
+                                <li>拍摄采用了单镜头为主的设计，通过精心编排的长镜头，将情绪自然传递给观众。</li>
+                                <li>米津玄师本人全程参与创意策划，从分镜脚本到后期调色均亲自把关，力求完美呈现。</li>
+                                <li>MV中的打字机细节是点睛之笔，象征着无法寄出的思念，成为粉丝解读的经典符号。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">
+                            <i class="fas fa-heart"></i> 宇多田光《First Love》MV为何成为跨时代经典？
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>《First Love》发布于1999年，是经典日剧《魔女的条件》的主题曲，两者相互成就。</li>
+                                <li>MV采用16mm胶片拍摄，画质带有独特的颗粒感，呈现出九十年代特有的柔焦美学。</li>
+                                <li>宇多田光以近乎素颜的状态出镜，真实感拉近了与观众的距离，令人产生强烈共鸣。</li>
+                                <li>叙述视角纯粹，没有复杂剧情，却通过光影和眼神将初恋的甜蜜与遗憾表达得恰到好处。</li>
+                                <li>该MV影响了后来大量音乐影像的创作，确立了"极简叙事+情感留白"的日式MV美学方向。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">
+                            <i class="fas fa-dragon"></i> 日本MV与动漫文化的跨界联动有何独特之处？
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>音乐与动画的深度融合是日本特有的文化输出形式，新海诚电影主题曲MV完美展现了这一点。</li>
+                                <li>以动漫名角色为叙事主体的MV，可以借助IP粉丝基础实现音乐与动画的双向引流。</li>
+                                <li>手绘与CG结合的视觉风格，给音乐增添了超越实拍的可能性，拓展了想象空间。</li>
+                                <li>代表案例包括《你的名字。》主题曲《前前前世》，MV与动画电影互相补完，成为年度文化事件。</li>
+                                <li>这类MV通常需要动漫监督与音乐制作人深度沟通，制作周期往往是普通MV的两三倍。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">
+                            <i class="fas fa-book-open"></i> YOASOBI如何将小说改编成MV？
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>YOASOBI的核心创作模式是"将小说音乐化"，每首歌曲都改编自一部短篇小说。</li>
+                                <li>MV视觉团队会将小说中的关键场景、角色情绪转化为具象的画面语言。</li>
+                                <li>通常采用动态插画风格，以契合小说文学性的同时保持音乐节奏的流畅。</li>
+                                <li>原小说作者与MV导演会紧密协作，确保故事核心不被音乐影像带偏。</li>
+                                <li>这种"小说→音乐→MV"的三层转化，开创了独特的"音乐小说"流派，在年轻群体中广受欢迎。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">
+                            <i class="fas fa-robot"></i> 九十年代日本MV的视觉风格有哪些标志性特征？
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>大量使用胶片颗粒和渐变光晕，营造柔焦氛围，是九十年代MV的标注性质感和记忆点。</li>
+                                <li>音乐节目与唱片公司高度工业化，MV制作流程专业化，形成了一套完整的视觉工业体系。</li>
+                                <li>"涩谷系"时尚潮流深入影响MV服装与美术，色彩大胆、混搭风格显著。</li>
+                                <li>实验性剪辑手法配合合成器电子乐，产生了许多超现实主义意象，如漂浮的物体、扭曲的人像。</li>
+                                <li>当时许多MV采用一镜到底的实拍手法，导演更注重空间调度，而非依赖后期特效。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">
+                            <i class="fas fa-tree"></i> 日本MV中的季节元素承载了哪些文化寓意？
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>樱花在MV中瞬间绽放与飘落，象征着生命中最美好的刹那与必然的告别。</li>
+                                <li>夏季的烟花与蝉鸣代表青春的热烈与匆匆流逝，常用于表现毕业或离别。</li>
+                                <li>秋叶和绵延的夕阳，常用来渲染物哀情绪，带有浓厚的日式审美哲学意味。</li>
+                                <li>冬雪则兼有清冷与希望的二元意味，既能烘托孤单，也暗示新的开始。</li>
+                                <li>通过对季节的精准捕捉，MV强化了歌曲的时间维度，让情感表达更加细腻多层次。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ====== 评论留言模块 ====== -->
+        <section class="comment-section" id="section-comment">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>用户评论</h2>
+                    <p>与万千影迷分享你的观影感受</p>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="comment-container">
+                    <!-- 左侧：发布留言表单 -->
+                    <div class="comment-form-wrapper fade-in">
+                        <div class="comment-form-card">
+                            <input type="text" placeholder="你的昵称" maxlength="20" id="commentNick">
+                            <textarea placeholder="写下你对本站剧集、功能的看法与建议..." id="commentMsg"></textarea>
+                            <button class="comment-submit" id="commentSubmit">
+                                <i class="fas fa-arrow-up"></i> 发布留言
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 右侧：历史评论滚动列表 -->
+                    <div class="comment-list-wrapper fade-in">
+                        <div class="comment-list" id="commentList">
+                            <!-- 评论列表将由JavaScript动态渲染 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ====== 网页页脚 ====== -->
+        <footer class="footer">
+            <div class="container">
+                <p class="copyright">© 2026 大地影院 dadiyingyuan.com 版权所有</p>
+                <p class="disclaimer">
+                    免责声明：本站为影视资讯聚合与导航平台，仅提供网络上的公开信息检索和跳转服务。所有视频版权归原作者及出品方所有，请支持正版。若有关侵权请联系我们，我们将及时处理。
+                </p>
+            </div>
+        </footer>
+    </div>
+    <!-- ====== 自定义JavaScript ====== -->
+    <script>
+        // ====== 阅读进度条 ======
+        const progressBar = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            progressBar.style.width = progress + '%';
+        });
+        // ====== 移动端导航菜单 ======
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+        });
+        // ====== 平滑滚动 ======
+        function scrollToSection(id) {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        }
+        // ====== FAQ手风琴（互斥展开） ======
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                // 关闭所有
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                // 若原本不是展开的，则打开当前
+                if (!isActive) item.classList.add('active');
+            });
+        });
+        // ====== 粒子背景 ======
+        (function() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            const particles = [];
+            const PARTICLE_COUNT = 35;
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.5 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    a: Math.random() * 0.4 + 0.1
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(124, 92, 252, ${p.a})`;
+                    ctx.fill();
+                });
+                // 连线效果
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(124, 92, 252, ${0.08 * (1 - dist / 120)})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+        // ====== 滚动淡入动画 ======
+        const fadeEls = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeEls.forEach(el => observer.observe(el));
+        // ====== 资讯日期动态生成（2026年近90天） ======
+        (function() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const mindate = new Date(today);
+            mindate.setDate(today.getDate() - 90);
+            const dates = [];
+            for (let i = 0; i < 6; i++) {
+                const d = new Date(mindate.getTime() + Math.random() * (today.getTime() - mindate.getTime()));
+                // 确保年份为2026
+                if (d.getFullYear() !== year) {
+                    d.setFullYear(year);
+                    d.setMonth(0);
+                    d.setDate(1);
+                }
+                dates.push(d);
+            }
+            dates.sort((a, b) => b - a);
+            dates.forEach((d, i) => {
+                const el = document.getElementById('news-date-' + (i + 1));
+                if (el) {
+                    const y = d.getFullYear();
+                    const m = String(d.getMonth() + 1).padStart(2, '0');
+                    const day = String(d.getDate()).padStart(2, '0');
+                    el.textContent = y + '-' + m + '-' + day;
+                }
+            });
+        })();
+        // ====== 50条评论动态生成 ======
+        (function() {
+            const nickPool = ['樱花漫舞', '夜风轻语', '银色子弹', '云端旅人', '月光倾城', '街角胶片', '零度咖啡', '小橘灯',
+                '银河快递员', '半颗柠檬', '南半球星空', '迷路的水手', '夏日汽水', '晚风告白', '像素先生', '波子汽水',
+                '深夜电台', '一抹绿', '星尘收集者', '烟火尘埃', '海岸线', '旧时光机', '白色耳机', '蓝色闪电',
+                '赤道以北', '温柔狙击手', '一朵花店', '软软的云', '冬日暖阳', '山茶花开', '半岛铁盒', '七号公园',
+                '雨后初晴', '宇宙尽头的餐厅', '追逐光影的人', '遥远的歌', '溪流边的石头', '四季奶青', '快乐星球常驻居民',
+                '口袋里的星星', '微风过境', '日落收藏家', '玻璃窗上的雾', '纸飞机划过天空', '巷口的风', '梦游的鱼',
+                '旧报纸', '无人区玫瑰', '地图上的星光', '云边的小卖部'
+            ];
+            const contentPool = [
+                '画面太美了，每一帧都可以截图当壁纸！',
+                '这个MV的转场效果真流畅，学到了。',
+                '终于找到高清版了，之前找的资源画质都不行。',
+                '大地影院更新真快，刚发布的MV就能看了。',
+                '主唱的声音太治愈了，循环了一整天。',
+                '这个拍摄地点是东京吗？好想去打卡。',
+                '剧情版的MV最有意思了，像看微电影一样。',
+                '调色风格绝了，很有电影质感。',
+                '期待这个歌手的新专辑，希望多出几首好歌。',
+                '这首歌配合MV食用效果更佳',
+                '镜头语言很丰富，值得反复观看。',
+                '舞美设计太酷了，未来感十足。',
+                '这个组合的编舞很有特色，节奏感超强。',
+                '看哭了，想起了很多往事...',
+                '有没有跟我一样收藏了这个MV反复刷的？',
+                '大地影院的推荐算法很准，总推我喜欢的类型。',
+                '这个视角拍得很大胆，很有艺术感。',
+                '日本MV在创意上一直很前卫',
+                '画质也太清晰了吧，4K就是不一样。',
+                '听着歌看着画面，感觉整个人都放松了。',
+                '复古风的MV太有味道了，滤镜很有年代感。',
+                '终于更新了，等了好久了！',
+                '这个歌手的声音很有辨识度，一听就知道。',
+                '特效做得太精致了，每一秒都是经费在燃烧。',
+                '有没有人觉得这个MV的剧情可以拍成电影？',
+                '在手机上看也这么清晰，太赞了。',
+                '这个乐队的现场版MV更有感染力！',
+                '摄影师的构图太绝了，学习到了。',
+                '歌好听，MV也好看，双厨狂喜。',
+                '看完立刻分享给了朋友们，大家都说好。',
+                '剪辑节奏很好，卡点超级到位。',
+                '这次新歌的风格有所突破，让人眼前一亮。',
+                '服装造型也很用心，视觉享受。',
+                '大地影院的收藏功能很好用，已经收藏了好几个。',
+                '雨天看这个MV特别有感觉。',
+                '这个MV里的舞蹈难度很高，佩服舞者。',
+                '深夜刷到太治愈了，感觉被温柔以待。',
+                '希望出幕后花絮，好想看拍摄过程。',
+                '这个封面设计太吸引人了，一眼就想点进来。',
+                '从歌词到画面都充满诗意，艺术感十足。',
+                '偶像团的MV就是青春活力，看完心情超好。',
+                '画面里的光影流转太美了，令人陶醉。',
+                '这个导演很会讲故事，每一帧都是细节。',
+                '循环了无数遍，还是会被感动到。',
+                '在电视上看这个MV效果更震撼。',
+                '这个曲风在日本很少见，很国际范。',
+                '看到一半就觉得一定是大制作，果然。',
+                '字幕翻译很准确，感动加倍。',
+                '刚发现这个平台，感觉捡到宝了。',
+                '期待更多独家的MV资源，加油！'
+            ];
+            const tagPool = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+            const now = Date.now();
+            const dayMs = 24 * 60 * 60 * 1000;
+            const comments = [];
+            for (let i = 0; i < 50; i++) {
+                const nick = nickPool[i % nickPool.length];
+                const content = contentPool[i % contentPool.length];
+                const tag = tagPool[Math.floor(Math.random() * tagPool.length)];
+                const likes = Math.floor(Math.random() * 1000);
+                const replies = Math.floor(Math.random() * 50);
+                const time = new Date(now - Math.floor(Math.random() * 30) * dayMs - Math.floor(Math.random() * 24) * 3600 * 1000);
+                comments.push({ nick, content, tag, likes, replies, time });
+            }
+            // 按时间降序排序（最新置顶）
+            comments.sort((a, b) => b.time - a.time);
+            const listEl = document.getElementById('commentList');
+            if (listEl) {
+                let html = '';
+                comments.forEach((c) => {
+                    const timeStr = c.time.getFullYear() + '-' + String(c.time.getMonth() + 1).padStart(2, '0') + '-' +
+                        String(c.time.getDate()).padStart(2, '0') + ' ' + String(c.time.getHours()).padStart(2, '0') + ':' +
+                        String(c.time.getMinutes()).padStart(2, '0');
+                    const avatarChar = c.nick.charAt(0);
+                    html += `
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-avatar">${avatarChar}</div>
+                                <div class="comment-nick">${c.nick}</div>
+                                <div class="comment-time">${timeStr}</div>
+                            </div>
+                            <div class="comment-tag-row">
+                                <span class="comment-tag"><i class="fas fa-tag"></i> ${c.tag}</span>
+                            </div>
+                            <div class="comment-body">${c.content}</div>
+                            <div class="comment-footer">
+                                <span class="comment-reply"><i class="fas fa-comment-dots"></i> 回复</span>
+                                <div class="comment-likes">
+                                    <span><i class="fas fa-thumbs-up"></i> ${c.likes}</span>
+                                    <span><i class="fas fa-comment"></i> ${c.replies}</span>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+                html += `<div class="comment-list-footer">
+                    向下滑动查看更多留言 <i class="fas fa-chevron-down"></i>
+                </div>`;
+                listEl.innerHTML = html;
+            }
+        })();
+        // ====== 发布留言交互 ======
+        const submitBtn = document.getElementById('commentSubmit');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', () => {
+                const nick = document.getElementById('commentNick').value.trim();
+                const msg = document.getElementById('commentMsg').value.trim();
+                if (!nick || !msg) {
+                    alert('请填写昵称和留言内容');
+                    return;
+                }
+                const listEl = document.getElementById('commentList');
+                const now = new Date();
+                const timeStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' +
+                    String(now.getMinutes()).padStart(2, '0');
+                const item = document.createElement('div');
+                item.className = 'comment-item';
+                item.innerHTML = `
+                    <div class="comment-header">
+                        <div class="comment-avatar">${nick.charAt(0)}</div>
+                        <div class="comment-nick">${nick}</div>
+                        <div class="comment-time">${timeStr}</div>
+                    </div>
+                    <div class="comment-tag-row"><span class="comment-tag"><i class="fas fa-tag"></i> 新留言</span></div>
+                    <div class="comment-body">${msg}</div>
+                    <div class="comment-footer">
+                        <span class="comment-reply"><i class="fas fa-comment-dots"></i> 回复</span>
+                        <div class="comment-likes">
+                            <span><i class="fas fa-thumbs-up"></i> 0</span>
+                            <span><i class="fas fa-comment"></i> 0</span>
+                        </div>
+                    </div>`;
+                const footer = listEl.querySelector('.comment-list-footer');
+                if (footer) {
+                    listEl.insertBefore(item, footer);
+                } else {
+                    listEl.prepend(item);
+                }
+                document.getElementById('commentNick').value = '';
+                document.getElementById('commentMsg').value = '';
+            });
+        }
+    </script>
+    <!-- ====== Schema.org 结构化数据（SEO优化） ====== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "米津玄师《Lemon》MV的拍摄幕后有哪些故事？",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "《Lemon》MV拍摄于2018年，取景地主要在东京都内多处场景，包括夜间街道和高楼天台。全片以蓝灰色调为主，营造出克制而深沉的悲伤氛围。拍摄采用了单镜头为主的设计。米津玄师本人全程参与创意策划。MV中的打字机细节成为经典符号。"
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "宇多田光《First Love》MV为何成为跨时代经典？",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "《First Love》发布于1999年，是日剧《魔女的条件》主题曲。MV采用16mm胶片拍摄，带有九十年代特有的柔焦美学。宇多田光以素颜状态出镜，真实感强烈。叙述视角纯粹，通过光影和眼神表达初恋情感。该MV确立了日式MV美学方向。"
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "日本MV与动漫文化的跨界联动有何独特之处？",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "音乐与动画深度融合是日本特有的文化输出形式。以动漫角色为叙事主体的MV可借助IP粉丝实现双向引流。手绘与CG结合的视觉风格拓展了想象空间。代表案例包括《你的名字。》主题曲MV。这类MV制作周期通常是普通MV的两三倍。"
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "YOASOBI如何将小说改编成MV？",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "YOASOBI的核心模式是'将小说音乐化'，每首歌改编自短篇小说。MV视觉团队将小说场景转化为具象画面。通常采用动态插画风格。原小说作者与MV导演紧密协作。这种模式开创了'音乐小说'流派。"
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "九十年代日本MV的视觉风格有哪些标志性特征？",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "大量使用胶片颗粒和渐变光晕营造柔焦氛围。唱片公司高度工业化，MV制作流程专业化。'涩谷系'时尚深入影响服装与美术。实验性剪辑配合合成器电子乐产生超现实主义意象。当时许多MV采用一镜到底的实拍手法。"
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "日本MV中的季节元素承载了哪些文化寓意？",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "樱花象征美好与告别。夏季烟花代表青春流逝。秋叶渲染物哀情绪。冬雪兼有清冷与希望的意味。通过季节捕捉，MV强化了歌曲的时间维度，使情感表达更加细腻。"
+                        }
+                    }
+                ]
+            },
+            {
+                "@type": "VideoObject",
+                "name": "精选日本MV合集",
+                "description": "大地影院精选日本热门MV作品，涵盖流行、摇滚、CityPop等多种风格。",
+                "thumbnailUrl": "/images/video-thumb-fallback.jpg",
+                "uploadDate": "2026-03-01",
+                "duration": "PT3M45S",
+                "url": "https://www.dadiyingyuan.com/video/lemon"
+            },
+            {
+                "@type": "Article",
+                "headline": "2026年日本MV视觉趋势深度报告",
+                "description": "从胶片质感到AI生成影像，日本MV的美学迭代正在加速。",
+                "datePublished": "2026-03-15",
+                "author": {
+                    "@type": "Organization",
+                    "name": "大地影院编辑部"
+                }
+            }
+        ]
+    }
+    </script>
+</body>
+</html>
